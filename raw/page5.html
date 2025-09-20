@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday Anand - Page 5</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playwrite+AT+SA:wght@100..400&family=Playwrite+AU+VIC:wght@100..400&display=swap');
+        /* Note: "The Munday Free Version" font is not available on Google Fonts or other public CDNs.
+           A similar, stylish font "Playwrite AU VIC" has been used as a substitute to demonstrate the effect. */
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom right, #fff5f8, #ffe0ec);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 50px 20px;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- Falling Items CSS --- */
+        .falling-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .falling-item {
+            position: absolute;
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: fall linear infinite;
+        }
+
+        .falling-item.leaf {
+            background-image: url('golden_maple_leaves.png');
+        }
+
+        .falling-item.yellow-flower {
+            background-image: url('yellow_flower.png');
+        }
+
+        .falling-item.pink-flower {
+            background-image: url('pink_flower.png');
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- Original Page CSS with Font Change --- */
+        .top-banner {
+            background: linear-gradient(90deg, #ff6ec4, #7873f5);
+            padding: 20px 30px;
+            border-radius: 50px;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(-50px);
+            animation: fadeInSlide 1s ease-out forwards;
+            z-index: 1;
+            /* Font changed here */
+            font-family: 'Playwrite AU VIC', cursive; 
+        }
+
+        .main-box {
+            background: white;
+            border-radius: 30px;
+            padding: 40px 30px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(-50px);
+            animation: slideIn 1.2s ease-out forwards;
+            animation-delay: 1.2s;
+            z-index: 1;
+        }
+
+        .main-box h2 {
+            color: #e53935;
+            font-size: 30px;
+            text-decoration: underline;
+            margin-bottom: 25px;
+        }
+
+        .main-box p {
+            font-size: 18px;
+            color: #444;
+            margin: 10px 0;
+        }
+
+        .highlight {
+            color: #c62828;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 24px;
+            margin: 30px 0 10px;
+        }
+
+        .from-text {
+            font-size: 20px;
+            font-style: italic;
+            margin-top: 10px;
+            color: #333;
+        }
+
+        .from-sign {
+            font-size: 22px;
+            margin-top: 5px;
+            color: #000;
+            font-weight: bold;
+        }
+
+        @keyframes fadeInSlide {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <iframe src="audio.html" allow="autoplay" style="display:none;"></iframe>
+
+    <div id="falling-container" class="falling-container"></div>
+
+    <div class="top-banner">🌹 Happy Birthday Anand 🌹</div>
+
+    <div class="main-box">
+        <h2>Dear Anand</h2>
+
+        <p>On your special day, I just want you to know</p>
+        <p>That you are truly amazing, more than words can show.</p>
+        <p>Your smile, your heart, your lovely way,</p>
+        <p>Bring sunshine and joy every single day.</p>
+        <p>May your birthday be filled with endless cheer,</p>
+        <p>Because someone as special as you deserves the best all year!</p>
+
+        <div class="highlight">Wishing You The Most Wonderful Birthday 🎂</div>
+
+        <div class="from-text">With love and sweet Wishes</div>
+        <div class="from-sign">Someone Who Cares About You ♥️</div>
+    </div>
+
+    <script>
+        function createFallingItems() {
+            const fallingContainer = document.getElementById('falling-container');
+            const numItems = 60;
+            const itemTypes = [
+                { type: 'leaf', minSize: 30, maxSize: 50 },
+                { type: 'yellow-flower', minSize: 40, maxSize: 60 },
+                { type: 'pink-flower', minSize: 40, maxSize: 60 }
+            ];
+
+            for (let i = 0; i < numItems; i++) {
+                const item = document.createElement('div');
+                item.classList.add('falling-item');
+                const randomItem = itemTypes[Math.floor(Math.random() * itemTypes.length)];
+                item.classList.add(randomItem.type);
+                const size = randomItem.minSize + Math.random() * (randomItem.maxSize - randomItem.minSize);
+                item.style.width = `${size}px`;
+                item.style.height = `${size}px`;
+                const x = Math.random() * 100;
+                item.style.left = `${x}vw`;
+                const yOffset = Math.random() * 200;
+                item.style.top = `-${yOffset}px`;
+                item.style.animationDuration = `${7 + Math.random() * 8}s`;
+                item.style.animationDelay = `-${Math.random() * 15}s`;
+                fallingContainer.appendChild(item);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', createFallingItems);
+    </script>
+</body>
+</html>

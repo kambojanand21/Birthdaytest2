@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Let's Celebrate 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to top, #ffdde1, #fcedf2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    h2 {
+      font-size: 36px;
+      color: #e91e63;
+      margin-bottom: 30px;
+      z-index: 2;
+    }
+
+    .cake-container {
+      position: relative;
+      cursor: pointer;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+
+    .layer {
+      width: 180px;
+      height: 50px;
+      background: #ff69b4;
+      border-radius: 10px;
+      margin: 4px 0;
+      box-shadow: inset 0 4px 0 #fff0f5;
+    }
+
+    .layer.middle {
+      width: 140px;
+    }
+
+    .layer.top {
+      width: 100px;
+    }
+
+    .frosting {
+      width: 100%;
+      height: 12px;
+      background: white;
+      border-radius: 6px 6px 0 0;
+    }
+
+    .candle {
+      width: 8px;
+      height: 20px;
+      background: #ff1493;
+      border-radius: 2px;
+      margin: 0 10px;
+      position: relative;
+    }
+
+    .candles {
+      display: flex;
+      justify-content: center;
+      margin-top: -10px;
+      z-index: 2;
+    }
+
+    .flame {
+      width: 8px;
+      height: 12px;
+      background: orange;
+      border-radius: 50%;
+      position: absolute;
+      top: -14px;
+      left: 0;
+      right: 0;
+      margin: auto;
+      opacity: 0;
+      animation: flicker 1s infinite;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.8; }
+    }
+
+    .balloon, .confetti {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.8;
+    }
+
+    .balloon {
+      width: 30px;
+      height: 40px;
+      animation: floatUp 6s linear forwards;
+    }
+
+    .confetti {
+      width: 8px;
+      height: 12px;
+      background: red;
+      animation: confettiFall 4s ease-in forwards;
+    }
+
+    @keyframes floatUp {
+      0% { bottom: -60px; opacity: 1; }
+      100% { bottom: 110%; opacity: 0; }
+    }
+
+    @keyframes confettiFall {
+      0% { top: -20px; opacity: 1; transform: rotate(0); }
+      100% { top: 100%; opacity: 0; transform: rotate(360deg); }
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 12px 25px;
+      font-size: 16px;
+      color: white;
+      background: linear-gradient(45deg, #ff416c, #ff4b2b, #ff6ec4, #f9d423);
+      background-size: 300% 300%;
+      animation: glowing 3s linear infinite;
+      border: none;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      display: none;
+      z-index: 2;
+    }
+
+    @keyframes glowing {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body>
+  <iframe src="audio.html" allow="autoplay" style="display:none;" id="bgFrame"></iframe>
+  <h2>Let's Celebrate 🎉</h2>
+
+  <div class="cake-container" onclick="lightCandles(this)">
+    <div class="candles">
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+    </div>
+    <div class="layer top"><div class="frosting"></div></div>
+    <div class="layer middle"><div class="frosting"></div></div>
+    <div class="layer bottom"><div class="frosting"></div></div>
+  </div>
+
+  <button class="btn" id="nextBtn" onclick="window.location.href='page4.html'">
+    Click to Next Page 🚀
+  </button>
+
+  <script>
+    function lightCandles(container) {
+      container.style.transform = 'scale(1.05)';
+      setTimeout(() => { container.style.transform = 'scale(1)' }, 300);
+
+      const flames = container.querySelectorAll('.flame');
+      flames.forEach(f => f.style.opacity = 1);
+
+      for (let i = 0; i < 20; i++) {
+        let b = document.createElement('div');
+        b.className = 'balloon';
+        b.style.left = Math.random() * 100 + "%";
+        b.style.bottom = "-50px";
+        b.style.background = `hsl(${Math.random() * 360}, 80%, 70%)`;
+        b.style.animationDuration = (4 + Math.random() * 2) + "s";
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 7000);
+      }
+
+      for (let i = 0; i < 30; i++) {
+        let p = document.createElement('div');
+        p.className = 'confetti';
+        p.style.left = Math.random() * 100 + "%";
+        p.style.background = `hsl(${Math.random() * 360}, 90%, 60%)`;
+        p.style.top = "-20px";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 5000);
+      }
+
+      setTimeout(() => {
+        document.getElementById("nextBtn").style.display = "inline-block";
+      }, 2500);
+    }
+  </script>
+
+</body>
+</html>

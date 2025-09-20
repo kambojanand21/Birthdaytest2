@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday Anand</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      scroll-behavior: smooth;
+      background: #ffe4e1;
+    }
+
+    /* ---------- PAGE 1 ---------- */
+    #page1 {
+      background: linear-gradient(to bottom right, #ffc1cc, #ffe4e1);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background-color: white;
+      padding: 50px 40px;
+      border-radius: 20px;
+      text-align: center;
+      width: 95%;
+      max-width: 550px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 2s ease;
+      transform: scale(1.05);
+    }
+
+    h1 {
+      color: #e91e63;
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .icons {
+      font-size: 32px;
+      color: #ff69b4;
+      margin: 15px 0;
+    }
+
+    .line {
+      font-size: 18px;
+      color: #444;
+      opacity: 0;
+      transition: opacity 1s ease;
+      margin-top: 10px;
+    }
+
+    .line.show {
+      opacity: 1;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      margin: 10px;
+      background: linear-gradient(45deg, #ff416c, #ff4b2b, #ff6ec4, #f9d423);
+      background-size: 300% 300%;
+      animation: glowing 3s linear infinite;
+      border: none;
+      border-radius: 30px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    @keyframes glowing {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- PAGE 2 ---------- */
+    #memories {
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 20px;
+    }
+
+    #memories h2 {
+      font-size: 32px;
+      color: #d63384;
+      margin-bottom: 30px;
+    }
+
+    .slide {
+      width: 130px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: pointer;
+      opacity: 0.3;
+      transition: all 0.5s ease;
+    }
+
+    .slide.active {
+      width: 200px !important;
+      height: 300px !important;
+      opacity: 1;
+      z-index: 1;
+    }
+
+    #message {
+      font-size: 18px;
+      color: #444;
+      text-align: center;
+      min-height: 30px;
+      margin-top: 20px;
+    }
+
+    #slideshow {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+  </style>
+</head>
+<body>
+  <iframe src="raw/audio.html" allow="autoplay" style="display:none;" id="bgFrame"></iframe>
+<!-- ---------- PAGE 1 ---------- -->
+<section id="page1">
+  <div class="card">
+    <h1>Happy Birthday Anand</h1>
+    <div class="icons">💖 ✨</div>
+    <div class="line" id="line1">To the most amazing Men</div>
+    <div class="line" id="line2">Every moment with you is a gift</div>
+    <button class="btn" onclick="document.getElementById('memories').scrollIntoView({behavior: 'smooth'})">
+      Begin Your Surprise 🎁
+    </button>
+  </div>
+</section>
+
+<!-- ---------- PAGE 2 ---------- -->
+<section id="memories">
+  <h2>Sweet Memories</h2>
+
+  <div id="slideshow">
+    <img src="raw/photo1.jpg" class="slide" onclick="showSlide(0)" />
+    <img src="raw/photo2.jpg" class="slide" onclick="showSlide(1)" />
+    <img src="raw/photo3.jpg" class="slide" onclick="showSlide(2)" />
+    <img src="raw/photo4.jpg" class="slide" onclick="showSlide(3)" />
+  </div>
+
+  <div id="message"></div>
+  <button class="btn"onclick="window.location.href='raw/page3.html'">Click to Next Page 🚀</button>
+</section>
+
+<!-- ---------- SCRIPT ---------- -->
+<script>
+  // Page 1 line animations
+  setTimeout(() => document.getElementById('line1').classList.add('show'), 2000);
+  setTimeout(() => document.getElementById('line2').classList.add('show'), 4000);
+
+  // Page 2: Memory click logic
+  const messages = [
+    "That smile, unforgettable.",
+    "Golden hour vibes.",
+    "The day we laughed forever.",
+    "Captured joy, pure and true."
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const messageEl = document.getElementById('message');
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.remove('active');
+      slide.style.opacity = (i === index) ? '1' : '0.2';
+      slide.style.width = '130px';
+      slide.style.height = '90px';
+    });
+    slides[index].classList.add('active');
+    slides[index].style.opacity = '1';
+    slides[index].style.width = '300px';
+    slides[index].style.height = '200px';
+    typeMessage(messages[index]);
+  }
+
+  function typeMessage(text) {
+    messageEl.textContent = "";
+    let i = 0;
+    const interval = setInterval(() => {
+      if (i < text.length) {
+        messageEl.textContent += text.charAt(i);
+        i++;
+      } else {
+        clearInterval(interval);
+      }
+    }, 50);
+  }
+
+  window.addEventListener("load", () => {
+    showSlide(0); // show first photo on load
+  });
+  
+</script>
+
+</body>
+</html>
